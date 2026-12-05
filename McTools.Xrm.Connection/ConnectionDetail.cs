@@ -1382,6 +1382,7 @@ namespace McTools.Xrm.Connection
                                 else
                                 {
                                     logger.LogInfo($"Metadata cache file '{metadataCachePath}' loaded successfully, version {deserialized.ClientVersionStamp}.");
+                                    return deserialized;
                                 }
                             }
                         }
