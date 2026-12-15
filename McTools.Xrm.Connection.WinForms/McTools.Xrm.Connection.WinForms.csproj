@@ -163,6 +163,12 @@
     <Compile Include="CustomControls\ConnectionFailedControl.Designer.cs">
       <DependentUpon>ConnectionFailedControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="CustomControls\ConnectionAzureIdentityControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="CustomControls\ConnectionAzureIdentityControl.Designer.cs">
+      <DependentUpon>ConnectionAzureIdentityControl.cs</DependentUpon>
+    </Compile>
     <Compile Include="CustomControls\ConnectionClientSecretControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -522,6 +528,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\connection-secret-32.png" />
+    <None Include="Resources\connection-azure-identity-32.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\connection-mfa-32.png" />

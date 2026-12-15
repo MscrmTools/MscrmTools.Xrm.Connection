@@ -81,6 +81,12 @@
     <AssemblyOriginatorKeyFile>McTools.Xrm.Connection.pfx</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Azure.Core, Version=1.46.1.0, Culture=neutral, PublicKeyToken=92742159e12e44c8, processorArchitecture=MSIL">
+      <HintPath>..\packages\Azure.Core.1.46.1\lib\net472\Azure.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Azure.Identity, Version=1.14.2.0, Culture=neutral, PublicKeyToken=92742159e12e44c8, processorArchitecture=MSIL">
+      <HintPath>..\packages\Azure.Identity.1.14.2\lib\netstandard2.0\Azure.Identity.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=9.0.0.7, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.9.0.7\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
     </Reference>
@@ -242,6 +248,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AppCode\HighlightingExpandConverter.cs" />
+    <Compile Include="AzureIdentity\AzureIdentityAuthOverride.cs" />
+    <Compile Include="AzureIdentity\AzureIdentitySource.cs" />
+    <Compile Include="AzureIdentity\AzureIdentityTokenProvider.cs" />
     <Compile Include="AppCode\ImpersonationEventArgs.cs" />
     <Compile Include="AppCode\LogManager.cs" />
     <Compile Include="AppCode\Paths.cs" />
