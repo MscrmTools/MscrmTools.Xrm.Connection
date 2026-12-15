@@ -323,6 +323,9 @@ Expected format : HH:mm:ss</value>
   <data name="auth_white" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\auth-white.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="connection-azure-identity-32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\connection-azure-identity-32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="connection-secret-32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\connection-secret-32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>

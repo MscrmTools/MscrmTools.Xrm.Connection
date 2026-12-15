@@ -1,4 +1,5 @@
 ﻿using McTools.Xrm.Connection.AppCode;
+using McTools.Xrm.Connection.AzureIdentity;
 using McTools.Xrm.Connection.Forms;
 using McTools.Xrm.Connection.Utils;
 using Microsoft.Win32.SafeHandles;
@@ -166,6 +167,31 @@ namespace McTools.Xrm.Connection
         [ReadOnly(true)]
         [Browsable(false)]
         public string AzureKeyVaultName { get; set; }
+
+        /// <summary>
+        /// Where an Azure Identity connection gets its tokens from
+        /// </summary>
+        [Category("Authentication")]
+        [DisplayName("Sign-in source")]
+        [ReadOnly(true)]
+        [PropertyOrder(8)]
+        public AzureIdentitySource AzureIdentitySource { get; set; }
+
+        /// <summary>
+        /// Optional tenant an Azure Identity connection requests tokens from
+        /// </summary>
+        [Category("Authentication")]
+        [DisplayName("Sign-in tenant")]
+        [ReadOnly(true)]
+        [PropertyOrder(9)]
+        public string AzureIdentityTenantId { get; set; }
+
+        /// <summary>
+        /// The connection gets its tokens from a sign-in that already exists on this computer
+        /// </summary>
+        [XmlIgnore]
+        [Browsable(false)]
+        public bool UseAzureIdentity => NewAuthType == AuthenticationType.ExternalTokenManagement;
 
         [Category("Browser")]
         [DisplayName("Browser")]
@@ -592,6 +618,10 @@ namespace McTools.Xrm.Connection
                 var cs = HandleConnectionString(ConnectionString);
                 crmSvc = new CrmServiceClient(cs);
             }
+            else if (UseAzureIdentity)
+            {
+                ConnectAzureIdentity();
+            }
             else if (!String.IsNullOrEmpty(AzureKeyVaultName))
             {
                 ConnectAzureKeyVault();
@@ -858,6 +888,31 @@ namespace McTools.Xrm.Connection
             BrowserProfile = editedConnection.BrowserProfile;
             IsCustomAuth = editedConnection.IsCustomAuth;
             NewAuthType = editedConnection.NewAuthType;
+            AzureIdentitySource = editedConnection.AzureIdentitySource;
+            AzureIdentityTenantId = editedConnection.AzureIdentityTenantId;
+        }
+
+        public bool ShouldSerializeAzureIdentitySource() => UseAzureIdentity;
+
+        public bool ShouldSerializeAzureIdentityTenantId() => UseAzureIdentity && !string.IsNullOrEmpty(AzureIdentityTenantId);
+
+        private void ConnectAzureIdentity()
+        {
+            var provider = new AzureIdentityTokenProvider(AzureIdentitySource, AzureIdentityTenantId);
+
+            // Sign in before creating the client so a failure reports why each source could not be used
+            var signIn = provider.SignIn(OriginalUrl);
+            UserName = signIn.Account;
+
+            CrmServiceClient.AuthOverrideHook = new AzureIdentityAuthOverride(provider);
+            try
+            {
+                crmSvc = new CrmServiceClient(new Uri(OriginalUrl), true);
+            }
+            finally
+            {
+                CrmServiceClient.AuthOverrideHook = null;
+            }
         }
 
         private void ConnectAzureKeyVault()
@@ -1116,6 +1171,8 @@ namespace McTools.Xrm.Connection
                 AllowPasswordSharing = AllowPasswordSharing,
                 AuthType = AuthType,
                 AzureAdAppId = AzureAdAppId,
+                AzureIdentitySource = AzureIdentitySource,
+                AzureIdentityTenantId = AzureIdentityTenantId,
                 BrowserName = BrowserName,
                 BrowserProfile = BrowserProfile,
                 Certificate = Certificate,
@@ -1263,6 +1320,9 @@ namespace McTools.Xrm.Connection
                 || originalDetail.UseMfa != UseMfa
                 || originalDetail.clientSecret != clientSecret
                 || originalDetail.AzureAdAppId != AzureAdAppId
+                || originalDetail.NewAuthType != NewAuthType
+                || originalDetail.AzureIdentitySource != AzureIdentitySource
+                || originalDetail.AzureIdentityTenantId != AzureIdentityTenantId
                 || originalDetail.ReplyUrl != ReplyUrl
                 || originalDetail.UserDomain?.ToLower() != UserDomain?.ToLower()
                 || originalDetail.UserName?.ToLower() != UserName?.ToLower()

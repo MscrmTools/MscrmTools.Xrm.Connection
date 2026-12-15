@@ -11,7 +11,8 @@ namespace McTools.Xrm.Connection.WinForms.CustomControls
         Certificate,
         ClientSecret,
         Mfa,
-        AzureKeyVault
+        AzureKeyVault,
+        AzureIdentity
     }
 
     public partial class StartPageControl : UserControl, IConnectionWizardControl
@@ -26,6 +27,7 @@ namespace McTools.Xrm.Connection.WinForms.CustomControls
 
 Connections created with this wizard cannot be transported across multiple computers (Preview)");
             tt.SetToolTip(btnConnectionString, @"Connect by writing your own connection string");
+            tt.SetToolTip(btnAzureIdentity, @"Connect as the account you're already signed in with: Azure CLI (az login), Visual Studio, or a managed identity.");
         }
 
         public event EventHandler TypeSelected;
@@ -53,6 +55,10 @@ Connections created with this wizard cannot be transported across multiple compu
             else if (sender == btnMfa)
             {
                 Type = ConnectionType.Mfa;
+            }
+            else if (sender == btnAzureIdentity)
+            {
+                Type = ConnectionType.AzureIdentity;
             }
             //else if (sender == btnAzureKeyVault)
             //{

@@ -1,4 +1,5 @@
-﻿using McTools.Xrm.Connection.WinForms.AppCode;
+﻿using McTools.Xrm.Connection.AzureIdentity;
+using McTools.Xrm.Connection.WinForms.AppCode;
 using McTools.Xrm.Connection.WinForms.CustomControls;
 using Microsoft.Xrm.Sdk.Client;
 using Microsoft.Xrm.Sdk.Discovery;
@@ -87,6 +88,8 @@ namespace McTools.Xrm.Connection.WinForms
                 DisplayControl<ConnectionMfaControl>();
             else if (type == typeof(ConnectionAzureKeyVaultControl))
                 DisplayControl<ConnectionAzureKeyVaultControl>();
+            else if (type == typeof(ConnectionAzureIdentityControl))
+                DisplayControl<ConnectionAzureIdentityControl>();
         }
 
         private void btnNext_Click(object sender, EventArgs e)
@@ -351,6 +354,28 @@ Note that this is required to validate this wizard",
                 {
                     DisplayControl<ConnectionAzureKeyVaultControl>();
                 }
+                else if (type == ConnectionType.AzureIdentity)
+                {
+                    DisplayControl<ConnectionAzureIdentityControl>();
+                }
+            }
+            else if (ctrl is ConnectionAzureIdentityControl caic)
+            {
+                CrmConnectionDetail.NewAuthType = AuthenticationType.ExternalTokenManagement;
+                CrmConnectionDetail.AzureIdentitySource = caic.Source;
+                CrmConnectionDetail.AzureIdentityTenantId = caic.TenantId;
+                CrmConnectionDetail.IsCustomAuth = false;
+                CrmConnectionDetail.UseMfa = false;
+
+                DisplayControl<ConnectionLoadingControl>();
+                Connect();
+            }
+            else if (ctrl is ConnectionFailedControl && type == ConnectionType.AzureIdentity)
+            {
+                // Retry: the failure page is shown again (or success) once connected
+                navigationHistory.RemoveAt(navigationHistory.Count - 1);
+                DisplayControl<ConnectionLoadingControl>();
+                Connect();
             }
             else if (ctrl is ConnectionClientSecretControl ccsc)
             {
@@ -482,7 +507,8 @@ Note that this is required to validate this wizard",
             {
                 if (evt.Error != null)
                 {
-                    lastError = evt.Error.ToString();
+                    var signInError = FindSignInError(evt.Error);
+                    lastError = signInError != null ? signInError.Message : evt.Error.ToString();
                     DisplayControl<ConnectionFailedControl>();
 
                     return;
@@ -517,6 +543,17 @@ Note that this is required to validate this wizard",
             bw.RunWorkerAsync(CrmConnectionDetail);
         }
 
+        private static AzureIdentitySignInException FindSignInError(Exception error)
+        {
+            for (var e = error; e != null; e = e.InnerException)
+            {
+                if (e is AzureIdentitySignInException signInError)
+                    return signInError;
+            }
+
+            return null;
+        }
+
         private void ConnectionWizard2_Load(object sender, EventArgs e)
         {
             if (!isNew)
@@ -540,6 +577,11 @@ Note that this is required to validate this wizard",
                 else if (!String.IsNullOrEmpty(CrmConnectionDetail.AzureKeyVaultName))
                 {
                     type = ConnectionType.AzureKeyVault;
+                    DisplayControl<ConnectionUrlControl>();
+                }
+                else if (CrmConnectionDetail.UseAzureIdentity)
+                {
+                    type = ConnectionType.AzureIdentity;
                     DisplayControl<ConnectionUrlControl>();
                 }
                 else if (CrmConnectionDetail.NewAuthType == AuthenticationType.ClientSecret)
@@ -610,6 +652,10 @@ Note that this is required to validate this wizard",
                             break;
 
                         case ConnectionType.Mfa:
+                            DisplayControl<ConnectionUrlControl>();
+                            break;
+
+                        case ConnectionType.AzureIdentity:
                             DisplayControl<ConnectionUrlControl>();
                             break;
                     }
@@ -715,8 +761,8 @@ Note that this is required to validate this wizard",
 
                 btnBack.Visible = true;
                 btnReset.Visible = true;
-                btnNext.Visible = false;
-                btnNext.Text = @"Finish";
+                btnNext.Visible = type == ConnectionType.AzureIdentity;
+                btnNext.Text = type == ConnectionType.AzureIdentity ? @"Retry" : @"Finish";
             }
             else if (typeof(T) == typeof(ConnectionStringControl))
             {
@@ -839,6 +885,26 @@ Note that this is required to validate this wizard",
                 }
 
                ((ConnectionAzureKeyVaultControl)ctrl).AzureKeyVaultName = CrmConnectionDetail.AzureKeyVaultName;
+
+                btnReset.Visible = true;
+                btnNext.Visible = true;
+                btnNext.Text = @"Connect";
+            }
+            else if (typeof(T) == typeof(ConnectionAzureIdentityControl))
+            {
+                pnlFooter.Visible = true;
+                lblHeader.Text = @"Azure Identity";
+
+                if (!CrmConnectionDetail.ConnectionId.HasValue)
+                {
+                    CrmConnectionDetail.ConnectionId = Guid.NewGuid();
+                }
+
+                ctrl = new ConnectionAzureIdentityControl(CrmConnectionDetail.OriginalUrl)
+                {
+                    Source = CrmConnectionDetail.AzureIdentitySource,
+                    TenantId = CrmConnectionDetail.AzureIdentityTenantId
+                };
 
                 btnReset.Visible = true;
                 btnNext.Visible = true;

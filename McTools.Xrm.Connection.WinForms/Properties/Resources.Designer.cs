@@ -143,6 +143,16 @@ namespace McTools.Xrm.Connection.WinForms.Properties {
         /// <summary>
         ///   Recherche une ressource localisée de type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap connection_azure_identity_32 {
+            get {
+                object obj = ResourceManager.GetObject("connection-azure-identity-32", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Recherche une ressource localisée de type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap connection_secret_32 {
             get {
                 object obj = ResourceManager.GetObject("connection-secret-32", resourceCulture);

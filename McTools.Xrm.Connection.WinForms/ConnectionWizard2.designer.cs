@@ -139,14 +139,14 @@
             this.pnlMain.Location = new System.Drawing.Point(0, 53);
             this.pnlMain.Margin = new System.Windows.Forms.Padding(2);
             this.pnlMain.Name = "pnlMain";
-            this.pnlMain.Size = new System.Drawing.Size(752, 171);
+            this.pnlMain.Size = new System.Drawing.Size(752, 221);
             this.pnlMain.TabIndex = 11;
             // 
             // ConnectionWizard2
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(752, 260);
+            this.ClientSize = new System.Drawing.Size(752, 310);
             this.Controls.Add(this.pnlMain);
             this.Controls.Add(this.pnlFooter);
             this.Controls.Add(this.pnlHeader);

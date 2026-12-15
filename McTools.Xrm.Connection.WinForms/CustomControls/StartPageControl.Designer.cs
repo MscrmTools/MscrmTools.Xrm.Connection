@@ -35,6 +35,7 @@
             this.btnMfa = new System.Windows.Forms.Button();
             this.btnClientSecret = new System.Windows.Forms.Button();
             this.btnCertificate = new System.Windows.Forms.Button();
+            this.btnAzureIdentity = new System.Windows.Forms.Button();
             this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -93,6 +94,7 @@
             this.tableLayoutPanel1.ColumnCount = 2;
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.Controls.Add(this.btnAzureIdentity, 0, 3);
             this.tableLayoutPanel1.Controls.Add(this.btnMfa, 0, 2);
             this.tableLayoutPanel1.Controls.Add(this.btnClientSecret, 0, 2);
             this.tableLayoutPanel1.Controls.Add(this.btnCertificate, 0, 1);
@@ -103,12 +105,12 @@
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(7, 12, 7, 12);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 3;
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(545, 197);
+            this.tableLayoutPanel1.RowCount = 4;
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(545, 262);
             this.tableLayoutPanel1.TabIndex = 3;
             // 
             // btnMfa
@@ -162,6 +164,23 @@
             this.btnCertificate.UseVisualStyleBackColor = true;
             this.btnCertificate.Click += new System.EventHandler(this.btn_Click);
             // 
+            // btnAzureIdentity
+            // 
+            this.btnAzureIdentity.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.btnAzureIdentity.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnAzureIdentity.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnAzureIdentity.Image = global::McTools.Xrm.Connection.WinForms.Properties.Resources.connection_azure_identity_32;
+            this.btnAzureIdentity.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnAzureIdentity.Location = new System.Drawing.Point(7, 201);
+            this.btnAzureIdentity.Margin = new System.Windows.Forms.Padding(7, 6, 7, 6);
+            this.btnAzureIdentity.Name = "btnAzureIdentity";
+            this.btnAzureIdentity.Padding = new System.Windows.Forms.Padding(9, 0, 0, 0);
+            this.btnAzureIdentity.Size = new System.Drawing.Size(258, 55);
+            this.btnAzureIdentity.TabIndex = 6;
+            this.btnAzureIdentity.Text = "Azure Identity";
+            this.btnAzureIdentity.UseVisualStyleBackColor = true;
+            this.btnAzureIdentity.Click += new System.EventHandler(this.btn_Click);
+            // 
             // StartPageControl
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -170,7 +189,7 @@
             this.Controls.Add(this.tableLayoutPanel1);
             this.Margin = new System.Windows.Forms.Padding(1);
             this.Name = "StartPageControl";
-            this.Size = new System.Drawing.Size(545, 197);
+            this.Size = new System.Drawing.Size(545, 262);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.ResumeLayout(false);
 
@@ -185,5 +204,6 @@
         private System.Windows.Forms.Button btnCertificate;
         private System.Windows.Forms.Button btnClientSecret;
         private System.Windows.Forms.Button btnMfa;
+        private System.Windows.Forms.Button btnAzureIdentity;
     }
 }
